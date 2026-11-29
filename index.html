@@ -210,7 +210,7 @@ input,select,textarea{font:16px Inter,sans-serif;background:var(--s2);border:1px
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* mobile sizes set by owner */
-@media(max-width:640px){.hero h1{font-size:32px!important}.hero p{font-size:12px!important}.hero .bg{font-size:11px!important;padding:9px 18px!important;box-shadow:none!important}.logo{font-size:25px!important}h2{font-size:25px!important}.card h3{font-size:15px!important}.card .pr{font-size:17px!important}}
+@media(max-width:640px){.hero h1{font-size:32px!important}.hero p{font-size:12px!important}.hero .bg{font-size:13px!important;padding:11px 24px!important;box-shadow:none!important}.ann{font-size:11px!important;padding:6px 10px!important}.timer{display:none!important}.trust{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding-block:12px!important}.trust i{width:30px!important;height:30px!important;margin-bottom:4px!important}.trust i svg{width:15px!important;height:15px!important}.trust div{font-size:10px!important;line-height:1.25!important}.card .add,.card .qty{min-height:36px!important;font-size:12.5px!important}.tag{font-size:10px!important;padding:3px 6px!important}.combos .card h3{font-size:14px!important}.wa{width:46px!important;height:46px!important}.wa svg{width:24px!important;height:24px!important}.logo{font-size:25px!important}h2{font-size:25px!important}.card h3{font-size:15px!important}.card .pr{font-size:17px!important}}
 </style>
 </head>
 <body>
@@ -221,7 +221,7 @@ input,select,textarea{font:16px Inter,sans-serif;background:var(--s2);border:1px
  <radialGradient id="glow"><stop offset="0" stop-color="#f1d891" stop-opacity=".35"/><stop offset="1" stop-color="#f1d891" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
-<div class="ann">Cash on Delivery · Parcel khol ke check karein · 7 din wapsi</div>
+<div class="ann">Cash on Delivery · 7 din wapsi</div>
 <header><div class="wrap hd">
  <nav class="nav"><a href="#combos">Combos</a><a href="#build">Build Your Bundle</a><a href="#shop">Shop</a></nav>
  <a href="#top" class="logo" style="text-decoration:none" aria-label="VINORA home">VIN<b>O</b>RA</a>
@@ -310,7 +310,7 @@ const C=[
 ];
 const byId=Object.fromEntries(P.map(x=>[x.id,x]));
 const SHORT=p=>({cuban:'Cuban',rope:'Rope',pendant:'Pendant',snake:'Snake chain',beads:'Beads',ring:'Ring'})[p.id]||p.n;
-const easy=c=>c.n+': '+c.items.map(i=>SHORT(byId[i])).join(' + ')+' — '+(c.items.length===2?'dono':'teeno')+' sirf '+rs(c.p)+' mein';
+const easy=c=>c.n+': '+c.items.map(i=>SHORT(byId[i])).join(' + ');
 const rs=v=>'Rs '+Math.round(v).toLocaleString('en-US');
 const $=s=>document.querySelector(s);
 
