@@ -213,7 +213,8 @@ input,select,textarea{font:16px Inter,sans-serif;background:var(--s2);border:1px
 @media(max-width:640px){.hero h1{font-size:32px!important}.hero p{font-size:12px!important}.hero .bg{font-size:13px!important;padding:11px 24px!important;box-shadow:none!important}.ann{font-size:11px!important;padding:6px 10px!important}.timer{display:none!important}.trust{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding-block:12px!important}.trust i{width:30px!important;height:30px!important;margin-bottom:4px!important}.trust i svg{width:15px!important;height:15px!important}.trust div{font-size:10px!important;line-height:1.25!important}.card .add,.card .qty{min-height:36px!important;font-size:12.5px!important}.tag{font-size:10px!important;padding:3px 6px!important}.combos .card h3{font-size:14px!important}.wa{width:46px!important;height:46px!important}.wa svg{width:24px!important;height:24px!important}.logo{font-size:25px!important}h2{font-size:25px!important}.card h3{font-size:15px!important}.card .pr{font-size:17px!important}}
 
 /* owner-approved updates */
-.hslides{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:1/1;isolation:isolate;-webkit-clip-path:inset(0 round 18px);clip-path:inset(0 round 18px);transform:translateZ(0)}
+.hslides{position:relative;border-radius:18px;aspect-ratio:1/1}
+.hin{position:absolute;inset:0;overflow:hidden;border-radius:18px;isolation:isolate;-webkit-clip-path:inset(0 round 18px);clip-path:inset(0 round 18px);transform:translateZ(0)}
 .hslides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
 .vspot{position:absolute;inset:-20%;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,240,210,.28),rgba(255,255,255,0) 35%);mix-blend-mode:soft-light;animation:vSpot 7s ease-in-out infinite}
 @keyframes vSpot{0%{transform:translate(-30%,-20%)}50%{transform:translate(30%,15%)}100%{transform:translate(-30%,-20%)}}
@@ -278,7 +279,7 @@ input,select,textarea{font:16px Inter,sans-serif;background:var(--s2);border:1px
   <p class="seo-sub">Men's chains, bracelets &amp; rings — Cash on Delivery all over Pakistan.</p>
   <div class="btns"><a class="bg" href="#combos">Shop Now</a></div>
  </div>
- <div class="hart hslides" id="heroArt" role="img" aria-label="VINORA silver pendant chain, Cuban bracelet and signet ring worn by a man"><img src="/img/hero-complete-look-white.jpg" alt="VINORA 2-sided pendant chain, Cuban bracelet and signet ring" width="1000" height="1000" style="opacity:1"><img src="/img/bundle-wrist-stack.jpg" alt="VINORA wrist stack bracelets" width="1000" height="1000" loading="lazy"><img src="/img/bundle-daily-duo.jpg" alt="VINORA snake chain and rope bracelet" width="1000" height="1000" loading="lazy"><div class="vspot"></div></div>
+ <div class="hart hslides" id="heroArt" role="img" aria-label="VINORA silver pendant chain, Cuban bracelet and signet ring worn by a man"><div class="hin"><img src="/img/hero-complete-look-white.jpg" alt="VINORA 2-sided pendant chain, Cuban bracelet and signet ring" width="1000" height="1000" style="opacity:1"><img src="/img/bundle-wrist-stack.jpg" alt="VINORA wrist stack bracelets" width="1000" height="1000" loading="lazy"><img src="/img/bundle-daily-duo.jpg" alt="VINORA snake chain and rope bracelet" width="1000" height="1000" loading="lazy"><div class="vspot"></div></div></div>
 </div></div>
 <div class="timer">Today's offer ends in <span id="th">00</span>:<span id="tm">00</span>:<span id="ts">00</span></div>
 <div class="wrap trust">
