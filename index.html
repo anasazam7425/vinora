@@ -208,6 +208,9 @@ input,select,textarea{font:16px Inter,sans-serif;background:var(--s2);border:1px
 @keyframes glowp{0%,100%{filter:drop-shadow(0 0 0 rgba(233,236,241,0))}50%{filter:drop-shadow(0 0 14px rgba(233,236,241,.35))}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.bg::after,.add::after,.hart{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* mobile sizes set by owner */
+@media(max-width:640px){.hero h1{font-size:32px!important}.hero p{font-size:12px!important}.hero .bg{font-size:11px!important;padding:9px 18px!important;box-shadow:none!important}.logo{font-size:25px!important}h2{font-size:25px!important}.card h3{font-size:15px!important}.card .pr{font-size:17px!important}}
 </style>
 </head>
 <body>
@@ -306,7 +309,7 @@ const C=[
  {id:'classic',n:'Classic Pair',items:['pendant','cuban'],p:1999,img:'bundle-complete-look',tag:'Value'}
 ];
 const byId=Object.fromEntries(P.map(x=>[x.id,x]));
-const SHORT=p=>/bracelet/i.test(p.n)?'Bracelet':p.ring?'Ring':'Chain';
+const SHORT=p=>({cuban:'Cuban',rope:'Rope',pendant:'Pendant',snake:'Snake chain',beads:'Beads',ring:'Ring'})[p.id]||p.n;
 const easy=c=>c.n+': '+c.items.map(i=>SHORT(byId[i])).join(' + ')+' — '+(c.items.length===2?'dono':'teeno')+' sirf '+rs(c.p)+' mein';
 const rs=v=>'Rs '+Math.round(v).toLocaleString('en-US');
 const $=s=>document.querySelector(s);
