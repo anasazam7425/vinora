@@ -407,8 +407,8 @@ function renderAll(){renderRows();renderShop();renderDock();persist()}
 
 /* ---------- sheet ---------- */
 let lastFocus=null;
-function openSheet(html){lastFocus=document.activeElement;$('#shBody').innerHTML=html;$('#ov').classList.add('show');$('#sheet').classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>{const f=$('#sheet .close');f&&f.focus()},50)}
-function closeSheet(){$('#ov').classList.remove('show');$('#sheet').classList.remove('show');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+function openSheet(html){const _t=history.state&&history.state.v;if(_t==='pdp'&&!$('#pdp').classList.contains('show'))history.replaceState({v:'sheet'},'');else if(_t!=='sheet')history.pushState({v:'sheet'},'');lastFocus=document.activeElement;$('#shBody').innerHTML=html;$('#ov').classList.add('show');$('#sheet').classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>{const f=$('#sheet .close');f&&f.focus()},50)}
+function closeSheet(fromPop){if(fromPop!==true&&history.state&&history.state.v==='sheet')history.back();$('#ov').classList.remove('show');$('#sheet').classList.remove('show');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
 let draft=null;
 function comboSheet(id){const c=C.find(x=>x.id===id);draft={id,q:Object.fromEntries(c.items.map(i=>[i,1]))};drawCombo();openPdp()}
 function drawCombo(keepScroll){const c=C.find(x=>x.id===draft.id),r=comboPrice(c,draft.q),base=r.base,off=Math.round((1-c.p/base)*100);
@@ -432,8 +432,8 @@ function drawCombo(keepScroll){const c=C.find(x=>x.id===draft.id),r=comboPrice(c
  const g=$('#gal');if(keepScroll){pd.scrollTop=y;g.scrollLeft=gx}
  g.addEventListener('scroll',()=>{const k=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#gdots i').forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
 }
-function openPdp(){$('#pdp').classList.add('show');$('#pdp').scrollTop=0;document.body.style.overflow='hidden';$('.wa').style.display='none'}
-function closePdp(){$('#pdp').classList.remove('show');document.body.style.overflow='';$('.wa').style.display=''}
+function openPdp(){if(!(history.state&&history.state.v==='pdp'))history.pushState({v:'pdp'},'');$('#pdp').classList.add('show');$('#pdp').scrollTop=0;document.body.style.overflow='hidden';$('.wa').style.display='none'}
+function closePdp(fromPop){if(fromPop!==true&&history.state&&history.state.v==='pdp')history.back();$('#pdp').classList.remove('show');document.body.style.overflow='';$('.wa').style.display=''}
 function cartSheet(){const t=totals();const ring=P.some(p=>p.ring&&(cart.singles[p.id]||0))||cart.combos.some(cc=>Object.entries(cc.q).some(([i,n])=>n&&byId[i].ring));
  if(!t.items){openSheet(`<div class="sx"><h2>Your Cart</h2><button class="close" data-a="close" aria-label="Band karein">✕</button></div><div class="empty">Cart khaali hai. <a href="#combos" data-a="close">Combos dekhein</a></div>`);return}
  const lines=[...Object.entries(cart.singles).filter(([,q])=>q).map(([id,q])=>`<div class="li"><span>${byId[id].n}<br><span class="small">${rs(byId[id].p)} each</span></span>${qtyCtl(id,q,'s')}</div>`),
@@ -477,13 +477,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   cart.singles[id]=Math.max(0,(cart.singles[id]||0)+d);if(!cart.singles[id])delete cart.singles[id];renderAll();
   if($('#sheet').classList.contains('show'))cartSheet();return}
  if(a==='combo'){comboSheet(id);return}
- if(a==='addcombo'){if(Object.values(draft.q).some(x=>x))cart.combos.push({id:draft.id,q:{...draft.q}});renderAll();closePdp();cartSheet();return}
+ if(a==='addcombo'){if(Object.values(draft.q).some(x=>x))cart.combos.push({id:draft.id,q:{...draft.q}});renderAll();closePdp(true);cartSheet();return}
  if(a==='back'){closePdp();return}
- if(a==='cartfrom'){closePdp();cartSheet();return}
+ if(a==='cartfrom'){closePdp(true);cartSheet();return}
  if(a==='rmcombo'){cart.combos.splice(+b.dataset.ix,1);renderAll();cartSheet();return}
  if(a==='close'){closeSheet()}
 });
-$('#ov').addEventListener('click',closeSheet);
+$('#ov').addEventListener('click',()=>closeSheet());
+addEventListener('popstate',()=>{const t=history.state&&history.state.v;if($('#sheet').classList.contains('show')&&t!=='sheet')closeSheet(true);if($('#pdp').classList.contains('show')&&t!=='pdp')closePdp(true)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#sheet').classList.contains('show'))closeSheet();else if($('#pdp').classList.contains('show'))closePdp()});
 $('#cartBtn').addEventListener('click',cartSheet);$('#dkBtn').addEventListener('click',cartSheet);$('#dock').addEventListener('click',e=>{if(!e.target.closest('#dkBtn'))cartSheet()});
 /* hero slideshow: slow zoom every 3s */
